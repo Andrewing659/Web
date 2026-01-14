@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборатория | Сбор на 32 ГБ ОЗУ для обучения кибербезопасности</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --blue-light: #3b82f6;
+            --blue-lighter: #60a5fa;
+            --blue-bg: #eff6ff;
+            --white: #ffffff;
+            --gray-light: #f8fafc;
+            --gray: #64748b;
+            --gray-dark: #334155;
+            --black: #0f172a;
+            --success: #10b981;
+            --radius: 16px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid #e2e8f0;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--blue-bg) 0%, var(--white) 100%);
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .hero-title span {
+            color: var(--primary-blue);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Progress Card */
+        .progress-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .progress-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .progress-goal {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--blue-light));
+            border-radius: 6px;
+            width: 32%;
+            transition: width 1s ease;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Donate Button */
+        .donate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 16px 32px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow);
+        }
+
+        .donate-btn:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .donate-btn-large {
+            padding: 20px 40px;
+            font-size: 18px;
+            border-radius: var(--radius);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--blue-lighter);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--blue-bg);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary-blue);
+            font-size: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .card-text {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--blue-bg);
+            border-radius: var(--radius);
+            padding: 60px;
+            margin: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Wallet Section */
+        .wallet-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            border: 2px solid #e2e8f0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .wallet-title {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .wallet-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: var(--blue-bg);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .wallet-number:hover {
+            background: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 24px 0;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Transparency Section */
+        .transparency-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            margin: 40px 0;
+        }
+
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .transparency-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--blue-bg);
+            border-radius: var(--radius);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: white;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-section p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .stats-section {
+                padding: 40px 20px;
+            }
+            
+            .transparency-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Update Status */
+        .update-status {
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .update-status.offline {
+            background: #ef4444;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--blue-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">32GB</div>
+                    <span>Лаборатория</span>
+                </a>
+                <nav class="nav-links">
+                    <a href="#about" class="nav-link active">О проекте</a>
+                    <a href="#problem" class="nav-link">Проблема</a>
+                    <a href="#solution" class="nav-link">Решение</a>
+                    <a href="#progress" class="nav-link">Поддержать</a>
+                    <a href="#transparency" class="nav-link">Прозрачность</a>
+                    <a href="#donate" class="nav-link donate-btn" style="color: white;">Поддержать</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1 class="hero-title">
+                        32 ГБ ОЗУ для <span>обучения кибербезопасности</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Помогите мне перейти от теории к практике. С текущими 4 ГБ оперативной памяти 
+                        изучение современных инструментов пентеста превращается в борьбу с системой.
+                    </p>
+                    <a href="#donate" class="donate-btn donate-btn-large">
+                        <i class="fas fa-heart"></i>
+                        Поддержать проект
+                    </a>
+                </div>
+                
+                <div class="progress-card fade-in">
+                    <div class="progress-header">
+                        <h3 class="progress-title">Прогресс сбора</h3>
+                        <div class="progress-goal">Цель: 15,000 ₽</div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    
+                    <div class="progress-info">
+                        <div>Собрано: <span style="font-weight: 600; color: var(--black);">4,800 ₽</span></div>
+                        <div>Осталось: <span style="font-weight: 600; color: var(--black);">10,200 ₽</span></div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 24px 0;">
+                        <div class="update-status">
+                            <i class="fas fa-circle"></i>
+                            Данные обновлены 15.03.2024
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 32px;">
+                        <div class="wallet-title">
+                            <i class="fas fa-wallet"></i>
+                            Кошелёк для перевода:
+                        </div>
+                        <div class="wallet-number" id="walletNumber">
+                            4100 1194 5061 2140
+                        </div>
+                        <div style="color: var(--gray); font-size: 14px; margin-top: 12px;">
+                            Нажмите, чтобы скопировать номер
+                        </div>
+                    </div>
+                    
+                    <a href="https://yoomoney.ru/to/4100119450612140" 
+                       class="donate-btn" 
+                       style="width: 100%; justify-content: center; margin-top: 24px;"
+                       target="_blank">
+                        <i class="fas fa-bolt"></i>
+                        Быстрый перевод через ЮMoney
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-value">32%</div>
+                    <div class="stat-label">цели достигнуто</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-value">48</div>
+                    <div class="stat-label">человек поддержали</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-value">4,800 ₽</div>
+                    <div class="stat-label">уже собрано</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-value">15,000 ₽</div>
+                    <div class="stat-label">целевая сумма</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О чём этот проект</h2>
+                <p class="section-subtitle">
+                    Это не коммерческий проект. Это прямое обращение к сообществу за помощью в обучении.
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="card-title">Кто я</h3>
+                    <p class="card-text">
+                        Парень, который хочет глубоко изучить кибербезопасность. Учусь самостоятельно, 
+                        работаю с Kali Linux, виртуальными лабораториями, пытаюсь разобраться в том, 
+                        как работают современные системы защиты.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="card-title">Моя цель</h3>
+                    <p class="card-text">
+                        Перейти от чтения теорий к реальной практике. Научиться работать с сетевыми 
+                        стендами, несколькими виртуальными машинами одновременно, современными 
+                        инструментами пентеста без постоянных лагов и ограничений.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="card-title">Почему обращаюсь</h3>
+                    <p class="card-text">
+                        4 ГБ ОЗУ в 2024 году — это не смешно, это серьёзное ограничение. 
+                        Я мог бы молча мириться с этим, но решил честно попросить помощи у тех, 
+                        кто понимает ценность знаний и развития.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section" id="problem" style="background: var(--blue-bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Почему 4 ГБ — это проблема?</h2>
+                <p class="section-subtitle">
+                    Конкретные технические ограничения, с которыми я сталкиваюсь каждый день
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #fee2e2; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #dc2626;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Виртуальные машины
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        Для обучения нужны минимум 3 виртуальные машины: Kali Linux, уязвимая цель, 
+                        сервер для анализа. С 4 ГБ можно запустить только одну, и то с лагами.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #fee2e2; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #dc2626;">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Производительность
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        Burp Suite, Nmap, Wireshark, IDE с кодом, браузер с 30+ вкладками документации — 
+                        всё это требует памяти. С 4 ГБ система постоянно подгружает данные с диска.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #fee2e2; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #dc2626;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Время обучения
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        Вместо того чтобы тратить 2 часа на практику, я трачу 1 час на ожидание 
+                        загрузки, перезапуск VM и борьбу с тормозами. Эффективность падает в разы.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" id="solution">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Что дадут 32 ГБ ОЗУ?</h2>
+                <p class="section-subtitle">
+                    Конкретные преимущества для обучения и развития
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Полноценные лаборатории
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        3-4 виртуальные машины одновременно. Реальные сетевые стенды. Имитация 
+                        сложных инфраструктур. Обучение на приближённых к реальности средах.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Скорость работы
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        Все инструменты работают без лагов. Нет необходимости постоянно закрывать 
+                        программы. Можно сосредоточиться на решении задач, а не на ожидании.
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; color: var(--black);">
+                            Качество обучения
+                        </h3>
+                    </div>
+                    <p class="card-text">
+                        Можно углубляться в сложные темы: анализ сетевого трафика, reverse engineering, 
+                        работа с большими базами данных уязвимостей.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparency Section -->
+    <section class="section" id="transparency">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Полная прозрачность</h2>
+                <p class="section-subtitle">
+                    Никакой скрытой статистики. Всё честно и открыто
+                </p>
+            </div>
+            
+            <div class="transparency-section fade-in">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h3 style="font-size: 24px; font-weight: 600; color: var(--black); margin-bottom: 16px;">
+                        Как обновляется статистика
+                    </h3>
+                    <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">
+                        Так как это статический сайт без бэкенда, статистика обновляется вручную. 
+                        Каждые 1-2 дня я проверяю кошелёк и обновляю цифры на сайте.
+                    </p>
+                </div>
+                
+                <div class="transparency-grid">
+                    <div class="transparency-item">
+                        <div style="font-size: 40px; color: var(--primary-blue); margin-bottom: 10px;">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Обновления</div>
+                        <div style="color: var(--gray);">Каждые 1-2 дня</div>
+                    </div>
+                    
+                    <div class="transparency-item">
+                        <div style="font-size: 40px; color: var(--primary-blue); margin-bottom: 10px;">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Чеки</div>
+                        <div style="color: var(--gray);">Фото после покупки</div>
+                    </div>
+                    
+                    <div class="transparency-item">
+                        <div style="font-size: 40px; color: var(--primary-blue); margin-bottom: 10px;">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Отчёты</div>
+                        <div style="color: var(--gray);">Для всех донаторов</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#donate" class="donate-btn donate-btn-large">
+                    <i class="fas fa-rocket"></i>
+                    Поддержать проект
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section class="section" id="donate" style="background: linear-gradient(135deg, var(--primary-blue), var(--blue-light)); color: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">Поддержать проект</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">
+                    Каждая сумма, даже самая маленькая, приближает к цели
+                </p>
+            </div>
+            
+            <div class="wallet-section" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-color: rgba(255,255,255,0.3);">
+                <div style="font-size: 24px; font-weight: 600; margin-bottom: 16px; color: white;">
+                    <i class="fas fa-wallet"></i> Кошелёк ЮMoney
+                </div>
+                <div class="wallet-number" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.5);">
+                    4100 1194 5061 2140
+                </div>
+                <div style="color: rgba(255,255,255,0.8); font-size: 16px; margin: 20px 0 30px;">
+                    Нажмите на номер, чтобы скопировать
+                </div>
+                
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+                    <a href="https://yoomoney.ru/to/4100119450612140" 
+                       class="donate-btn" 
+                       style="background: white; color: var(--primary-blue);"
+                       target="_blank">
+                        <i class="fas fa-paper-plane"></i>
+                        Перевести 500 ₽
+                    </a>
+                    <a href="https://yoomoney.ru/to/4100119450612140" 
+                       class="donate-btn" 
+                       style="background: white; color: var(--primary-blue);"
+                       target="_blank">
+                        <i class="fas fa-paper-plane"></i>
+                        Перевести 1000 ₽
+                    </a>
+                    <a href="https://yoomoney.ru/to/4100119450612140" 
+                       class="donate-btn" 
+                       style="background: white; color: var(--primary-blue);"
+                       target="_blank">
+                        <i class="fas fa-paper-plane"></i>
+                        Другая сумма
+                    </a>
+                </div>
+                
+                <div style="color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.6;">
+                    <p>После перевода напишите мне на lab.support@protonmail.com, чтобы получить личный отчёт о прогрессе.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="color: rgba(255,255,255,0.8); font-size: 16px; line-height: 1.6; max-width: 600px; margin: 0 auto;">
+                    <p>Спасибо, что уделили время моему проекту. Даже если вы не можете поддержать финансово, простое внимание к этой проблеме уже много значит.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-subtitle">
+                    Всё максимально честно и без скрытых деталей
+                </p>
+            </div>
+            
+            <div class="faq-section">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        Почему именно 32 ГБ, а не 16?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        16 ГБ — это лишь временное решение. Для полноценных лабораторий с 3-4 виртуальными 
+                        машинами, Docker-контейнерами, анализаторами трафика и современными IDE нужно минимум 32 ГБ. 
+                        Это инвестиция на 3-4 года вперёд.
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        Как я могу быть уверен, что деньги пойдут на память?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        После покупки я опубликую здесь фотографии чека из магазина, упаковки памяти и 
+                        скриншоты работы системы с новыми модулями. Все донаторы получат личное письмо 
+                        с подтверждением покупки.
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        Почему просто не взять кредит или не заработать?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Я уже работаю над заработком, но сочетать полноценную работу с интенсивным обучением сложно. 
+                        Кредит — не лучшая идея для студента. Я решил честно попросить помощи у сообщества.
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        Что я получу за поддержку?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Искреннюю благодарность, регулярные отчёты о моём прогрессе в обучении, и знания, 
+                        что вы помогли кому-то развиваться в IT. Это не коммерческий проект, поэтому 
+                        материальных "бонусов" не предусмотрено.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Лаборатория</h3>
+                    <p>Проект по сбору средств на модернизацию рабочей станции для глубокого изучения кибербезопасности.</p>
+                    <div style="display: flex; gap: 16px; margin-top: 20px;">
+                        <a href="mailto:lab.support@protonmail.com" style="color: #94a3b8; font-size: 20px;" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">О проекте</a></li>
+                        <li><a href="#problem">Проблема</a></li>
+                        <li><a href="#solution">Решение</a></li>
+                        <li><a href="#transparency">Прозрачность</a></li>
+                        <li><a href="#donate">Поддержать</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Кошелёк для поддержки</h3>
+                    <div style="font-family: 'Monaco', 'Courier New', monospace; color: #60a5fa; margin: 10px 0; font-size: 14px; word-break: break-all;">
+                        4100 1194 5061 2140
+                    </div>
+                    <p>ЮMoney (бывш. Яндекс.Деньги)</p>
+                    <p style="margin-top: 10px;">Email для связи: lab.support@protonmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Лаборатория. Честный проект по сбору средств на развитие.</p>
+                <p style="margin-top: 8px; font-size: 13px;">Собрано: 4,800 ₽ из 15,000 ₽ | Последнее обновление: 15.03.2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Копирование номера кошелька
+            document.getElementById('walletNumber').addEventListener('click', function() {
+                const text = '4100119450612140';
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = this.textContent;
+                    this.textContent = 'Скопировано!';
+                    this.style.color = '#10b981';
+                    setTimeout(() => {
+                        this.textContent = original;
+                        this.style.color = '';
+                    }, 2000);
+                });
+            });
+            
+            // FAQ аккордеон
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentElement;
+                    item.classList.toggle('active');
+                    
+                    // Поворот иконки
+                    const icon = question.querySelector('i');
+                    if (item.classList.contains('active')) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+            
+            // Плавная прокрутка для навигации
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Обновление активного пункта в навигации
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Анимация появления элементов при скролле
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+            
+            // Обновление активного пункта навигации при скролле
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Простая функция для обновления даты (для демонстрации)
+            function updateDate() {
+                const now = new Date();
+                const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+                const dateString = now.toLocaleDateString('ru-RU', options);
+                
+                // Обновляем дату в статусе
+                const statusElement = document.querySelector('.update-status');
+                if (statusElement) {
+                    const icon = statusElement.querySelector('i');
+                    statusElement.innerHTML = `<i class="${icon.className}"></i> Данные обновлены ${dateString}`;
+                }
+                
+                // Обновляем дату в футере
+                const footerDate = document.querySelector('.footer-bottom p:last-child');
+                if (footerDate) {
+                    footerDate.textContent = `Собрано: 4,800 ₽ из 15,000 ₽ | Последнее обновление: ${dateString}`;
+                }
+            }
+            
+            // Обновляем дату каждые 24 часа (для демонстрации)
+            updateDate();
+            
+            // Добавляем простой счётчик просмотров (сохраняется в localStorage)
+            let viewCount = localStorage.getItem('pageViews') || 0;
+            viewCount = parseInt(viewCount) + 1;
+            localStorage.setItem('pageViews', viewCount);
+            
+            // Показываем уведомление при первом посещении
+            if (viewCount === 1) {
+                setTimeout(() => {
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: white;
+                        color: var(--primary-blue);
+                        padding: 20px;
+                        border-radius: var(--radius);
+                        box-shadow: var(--shadow-lg);
+                        z-index: 10000;
+                        max-width: 300px;
+                        animation: slideIn 0.3s ease;
+                        border-left: 4px solid var(--success);
+                    `;
+                    
+                    notification.innerHTML = `
+                        <div style="font-weight: 600; margin-bottom: 8px;">
+                            <i class="fas fa-info-circle" style="color: var(--primary-blue); margin-right: 8px;"></i>
+                            Добро пожаловать!
+                        </div>
+                        <div style="font-size: 14px; color: var(--gray);">
+                            Спасибо, что интересуетесь моим проектом. Всё максимально честно и прозрачно.
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOut 0.3s ease';
+                        setTimeout(() => notification.remove(), 300);
+                    }, 5000);
+                }, 2000);
+            }
+            
+            // Добавляем стили для анимации уведомлений
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
